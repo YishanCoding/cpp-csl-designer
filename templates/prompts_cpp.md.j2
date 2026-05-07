@@ -1,0 +1,62 @@
+# CPP Prompts — {{ design.app_name }} · {{ design.design_direction }}
+> Platform: App Store CPP · Strategy: 2+1 · Generated {{ now_str }}
+> Design tokens: Primary {{ design.primary_color }} · Scene {{ design.scene }} · Tone {{ design.tone }}
+
+---
+
+## Screen 01-02 — Panorama（合并生成后裁切）
+
+**生成规格：** {{ plan.panorama.width }}×{{ plan.panorama.height }}px 宽图（单次生成）
+**字体规格：** Hero: Bebas Neue 140pt · Sub: Bebas Neue 52pt · Kicker: Outfit 36pt {{ design.primary_color }}
+**安全区：** 顶部 180px / 底部 200px
+**Scrim：** rgba(0,0,0,0.4) 线性，从底部 40% 向上（禁径向）
+
+**Headline（横跨两屏）：** {{ plan.panorama.headline }}
+
+**GPT Image 2.0 Prompt：**
+```
+{{ plan.panorama.gpt_prompt }}
+
+Scene {{ plan.panorama.scene }}:{% if plan.panorama.scene == "2A" %} Warm cinematic film — graduation/gift. Warm amber tones, soft bokeh, emotional depth.{% elif plan.panorama.scene == "2B" %} Dark mythology — collectibles/DnD. Deep shadows, dramatic lighting, fantasy atmosphere.{% else %} Clean white utility — keycaps/3D. Pure white background, product-focused, precise.{% endif %}
+
+Primary color accent: {{ design.primary_color }} (use as Kicker only, never large background)
+Canvas: {{ plan.panorama.width }}×{{ plan.panorama.height }}px portrait
+Headline text "{{ plan.panorama.headline }}" in Bebas Neue 140pt, white, bottom-left area
+```
+
+**裁切指令：** 从 x={{ plan.panorama.width // 2 }} 垂直切开
+- 左半（x: 0 → {{ plan.panorama.width // 2 }}）→ **Screen01.png**
+- 右半（x: {{ plan.panorama.width // 2 }} → {{ plan.panorama.width }}）→ **Screen02.png**
+
+---
+
+## Screen 03 — Feature（独立生成）
+
+**规格：** 1290×2796px · 类型：{{ plan.feature_screen.type }}
+**Headline：** {{ plan.feature_screen.headline }}
+
+**GPT Image 2.0 Prompt：**
+```
+{{ plan.feature_screen.gpt_prompt }}
+
+Canvas: 1290×2796px portrait. Same visual language as Screens 01-02.
+Primary color: {{ design.primary_color }}. Headline "{{ plan.feature_screen.headline }}" in Bebas Neue.
+```
+
+---
+
+## Screens 04-10 — Default Overlays（文案 overlay，使用真实 App 截图）
+
+{% for overlay in plan.default_overlays %}### Screen {{ "%02d"|format(overlay.slot) }}
+- Headline: **{{ overlay.headline }}**{% if overlay.sub %} · Sub: {{ overlay.sub }}{% endif %}
+
+{% endfor %}
+---
+
+## Store Copy
+
+**Promotional Text（≤170 chars，{{ plan["copy"]["promotional_text"]|length }}/170）：**
+{{ plan["copy"]["promotional_text"] }}
+
+**CPP Name（≤30 chars，{{ plan["copy"]["cpp_name"]|length }}/30）：**
+{{ plan["copy"]["cpp_name"] }}

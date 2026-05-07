@@ -1,0 +1,78 @@
+# CSL Prompts — {{ design.app_name }} · {{ design.design_direction }}
+> Platform: Google Play CSL · Strategy: 2+2 · Generated {{ now_str }}
+> Design tokens: Primary {{ design.primary_color }} · Scene {{ design.scene }} · Tone {{ design.tone }}
+
+---
+
+## Feature Graphic（独立生成，横版）
+
+**规格：** 1024×500px，PNG，≤1MB
+**Headline：** {{ plan.feature_graphic.headline }}
+
+**GPT Image 2.0 Prompt：**
+```
+{{ plan.feature_graphic.gpt_prompt }}
+
+Canvas: 1024×500px landscape. Full-bleed photography.
+Bebas Neue ~90pt headline "{{ plan.feature_graphic.headline }}", centered or left-aligned.
+Scene {{ plan.feature_graphic.scene }}:{% if plan.feature_graphic.scene == "2A" %} warm cinematic film{% elif plan.feature_graphic.scene == "2B" %} dark mythology{% else %} clean white utility{% endif %}
+Primary color accent: {{ design.primary_color }}
+```
+
+---
+
+## Screen 01-02 — Panorama（合并生成后裁切）
+
+**生成规格：** {{ plan.panorama.width }}×{{ plan.panorama.height }}px 宽图
+**注意：** 禁止 iPhone 外框，全出血，全竖屏
+**安全区：** 顶部 100px / 底部 150px
+**Headline：** {{ plan.panorama.headline }}
+
+**GPT Image 2.0 Prompt：**
+```
+{{ plan.panorama.gpt_prompt }}
+
+Canvas: {{ plan.panorama.width }}×{{ plan.panorama.height }}px. NO iPhone frame, NO device mockup. Full-bleed only.
+Bebas Neue 140pt headline "{{ plan.panorama.headline }}". Scrim rgba(0,0,0,0.4) linear from bottom 40%.
+Primary color: {{ design.primary_color }}
+```
+
+**裁切指令：** 从 x={{ plan.panorama.width // 2 }} 垂直切开
+- 左半 → **Screen01.png**
+- 右半 → **Screen02.png**
+
+---
+
+{% for screen in plan.feature_screens %}
+## Screen {{ "%02d"|format(screen.slot) }} — {{ screen.type | replace("_", " ") | title }}（独立生成）
+
+**规格：** 1080×1920px，无 iPhone 外框
+**Headline：** {{ screen.headline }}
+
+**GPT Image 2.0 Prompt：**
+```
+{{ screen.gpt_prompt }}
+
+Canvas: 1080×1920px portrait. NO iPhone frame. Full-bleed or clean UI.
+Same visual language as Feature Graphic. Primary color: {{ design.primary_color }}
+Headline "{{ screen.headline }}" in Bebas Neue.
+```
+
+{% endfor %}
+---
+
+## Screens 05-08 — Default Overlays
+
+{% for overlay in plan.default_overlays %}### Screen {{ "%02d"|format(overlay.slot) }}
+- Headline: **{{ overlay.headline }}**
+
+{% endfor %}
+---
+
+## Store Copy
+
+**Short Description（≤80 chars，{{ plan["copy"]["short_description"]|length }}/80）：**
+{{ plan["copy"]["short_description"] }}
+
+**Full Description（≤4000 chars，{{ plan["copy"]["full_description"]|length }}/4000）：**
+{{ plan["copy"]["full_description"] }}

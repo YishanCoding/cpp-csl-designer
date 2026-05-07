@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "plan.json (CPP)",
+  "type": "object",
+  "required": ["strategy", "panorama", "feature_screen", "default_overlays", "copy"],
+  "properties": {
+    "strategy": { "const": "2+1" },
+    "panorama": {
+      "type": "object",
+      "required": ["slot", "width", "height", "headline", "scene", "gpt_prompt"],
+      "properties": {
+        "slot":       { "type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2 },
+        "width":      { "const": 2580 },
+        "height":     { "const": 2796 },
+        "headline":   { "type": "string", "maxLength": 30 },
+        "scene":      { "enum": ["2A", "2B", "2C"] },
+        "gpt_prompt": { "type": "string" }
+      }
+    },
+    "feature_screen": {
+      "type": "object",
+      "required": ["slot", "type", "headline", "gpt_prompt"],
+      "properties": {
+        "slot":       { "type": "integer" },
+        "type":       { "enum": ["feature_grid", "benefit_hero", "ui_showcase"] },
+        "headline":   { "type": "string", "maxLength": 25 },
+        "gpt_prompt": { "type": "string" }
+      }
+    },
+    "default_overlays": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["slot", "headline"],
+        "properties": {
+          "slot":     { "type": "integer", "minimum": 4, "maximum": 10 },
+          "headline": { "type": "string", "maxLength": 25 },
+          "sub":      { "type": "string" }
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "required": ["promotional_text", "cpp_name"],
+      "properties": {
+        "promotional_text": { "type": "string", "maxLength": 170 },
+        "cpp_name":         { "type": "string", "maxLength": 30 }
+      }
+    }
+  }
+}

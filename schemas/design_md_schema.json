@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "design.md frontmatter",
+  "type": "object",
+  "required": ["app_name", "platform", "design_direction", "primary_color", "scene"],
+  "properties": {
+    "app_name":          { "type": "string" },
+    "platform":          { "enum": ["appstore", "googleplay"] },
+    "design_direction":  { "type": "string" },
+    "primary_color":     { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "accent_color":      { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "font_style":        { "type": "string" },
+    "tone":              { "type": "string" },
+    "scene":             { "enum": ["2A", "2B", "2C"] },
+    "target_audience":   { "type": "string" }
+  }
+}

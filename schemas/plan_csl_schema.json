@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "plan.json (CSL)",
+  "type": "object",
+  "required": ["strategy", "feature_graphic", "panorama", "feature_screens", "default_overlays", "copy"],
+  "properties": {
+    "strategy": { "const": "2+2" },
+    "feature_graphic": {
+      "type": "object",
+      "required": ["size", "headline", "scene", "gpt_prompt"],
+      "properties": {
+        "size":       { "const": "1024x500" },
+        "headline":   { "type": "string", "maxLength": 20 },
+        "scene":      { "enum": ["2A", "2B", "2C"] },
+        "gpt_prompt": { "type": "string" }
+      }
+    },
+    "panorama": {
+      "type": "object",
+      "required": ["slot", "width", "height", "headline", "gpt_prompt"],
+      "properties": {
+        "slot":       { "type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2 },
+        "width":      { "const": 2160 },
+        "height":     { "const": 1920 },
+        "headline":   { "type": "string", "maxLength": 30 },
+        "gpt_prompt": { "type": "string" }
+      }
+    },
+    "feature_screens": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["slot", "type", "headline", "gpt_prompt"],
+        "properties": {
+          "slot":       { "type": "integer" },
+          "type":       { "enum": ["feature", "benefit_cta"] },
+          "headline":   { "type": "string", "maxLength": 25 },
+          "gpt_prompt": { "type": "string" }
+        }
+      }
+    },
+    "default_overlays": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["slot", "headline"],
+        "properties": {
+          "slot":     { "type": "integer", "minimum": 5, "maximum": 8 },
+          "headline": { "type": "string", "maxLength": 25 }
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "required": ["short_description", "full_description"],
+      "properties": {
+        "short_description": { "type": "string", "maxLength": 80 },
+        "full_description":  { "type": "string", "maxLength": 4000 }
+      }
+    }
+  }
+}
