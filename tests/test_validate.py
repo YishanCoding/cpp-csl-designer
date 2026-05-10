@@ -104,6 +104,11 @@ def test_valid_landscape_status_passes():
             "phone_card_subject": "central black knight",
             "matches_outer_subject": True,
             "no_added_head_or_silhouette_decorations": True,
+            "hand_pose_matches_outer_subject": True,
+            "left_right_hand_roles_match": True,
+            "visible_hand_anatomy_matches": True,
+            "weapon_grip_matches_outer_subject": True,
+            "no_hidden_or_simplified_hands": True,
             "notes": "Same subject."
         },
         "phone_scene_integration_gate": {

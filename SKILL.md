@@ -111,7 +111,8 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - If the user asks to change only one card, modify only that card's contents.
 - If the horizontal hero scene shows one featured miniature outside the phone, that featured miniature must match the first-card subject shown inside the phone UI. Do not let the outer tabletop hero and the in-phone first card drift to different characters or model concepts.
 - For multi-subject outer scenes such as an adventuring party, the phone first card should usually feature the most conversion-important hero miniature or a tight primary-group crop, not every outside subject. The outer scene can show the full group; the phone card should stay readable and product-focused.
-- The selected phone-card subject must be visibly present in the outer scene and match that exact outer-scene character's silhouette, pose language, armor/clothing, weapon/prop, base style, and color palette.
+- The selected phone-card subject must be visibly present in the outer scene and match that exact outer-scene character's silhouette, pose language, arm/hand posture, left/right hand roles, visible hand anatomy, hand count, weapon/prop grip, armor/clothing, base style, and color palette.
+- Before generation, define the primary subject's hand/prop contract in the prompt, for example: `right hand holds staff downward, left hand relaxed open at side, both hands visible, no extra fingers, no alternate grip`. The phone first-card subject must reuse that contract instead of inventing a simplified or alternate pose.
 - If the outer scene has multiple similar characters, explicitly identify the primary representative before generation. The phone first card must show that same representative, not a similar alternate variant.
 
 ### JuJuBit real-UI lock rules
@@ -203,7 +204,9 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Reject if `Customize` / `Buy Now` disappear when they exist in the real app screenshot.
 - Reject if the hero is clipped awkwardly or fully trapped inside the card when the intended app pattern is slight overflow.
 - Reject if the featured outer-scene miniature and the first-card in-phone miniature are different subjects, different archetypes, or visibly inconsistent variants.
-- For group/party scenes, reject if the phone first-card subject is not clearly one of the actual outer-scene characters or if it changes that character's identity, costume, weapon, base, or color palette.
+- Reject if the phone first-card subject changes the outer-scene subject's hand/arm pose, adds/removes a hand, changes left/right hand roles, changes which hand holds the weapon/prop, changes grip direction, hides a hand to avoid rendering it, alters visible hand anatomy, or invents a different hand gesture.
+- Reject if the phone card simplifies, mutates, or reinterprets the selected subject's hands, fingers, gauntlets, sleeves, staff contact points, sword contact points, bow grip, shield grip, or open-hand gesture. The card figure may be scaled or slightly perspective-adjusted, but it cannot be a redesigned pose.
+- For group/party scenes, reject if the phone first-card subject is not clearly one of the actual outer-scene characters or if it changes that character's identity, costume, weapon, hand pose, base, or color palette.
 - For group/party CPPs, reject phone first cards that cram too many characters into the card and weaken readability; prefer one primary hero or tight representative group crop.
 - Reject if the screenshot is a pure marketing poster with no truthful app proof.
 - Reject if text overlaps character faces, phone UI, or the product hero.
