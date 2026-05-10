@@ -29,6 +29,7 @@ Default generation backend is `codex-direct`: the user asks Codex to generate th
 
 - Run App Store review preflight before image generation for every iOS CPP. If preflight fails, stop and output fixes; do not generate images.
 - Treat the user's ad reference image as the source of truth for the CPP/CSL direction. Preserve and extend its subject, mood, lighting, product promise, and composition logic; do not create an unrelated original concept.
+- For JuJuBit physical-miniature CPPs, the featured product must be manufacturable as a 3D printed/painted miniature. Do not show disconnected floating magic effects, unsupported floating props, transparent glass/ice bodies, translucent limbs, or impossibly thin unsupported structures as part of the printed product.
 - Before prompting image generation, explicitly classify source-image elements into `preserve`, `extend`, and `remove`. The prompt must include all three lists.
 - Do not create three independent CPP images when the request is for cross-screen CPP. Create or receive one continuous master, then crop screenshots from it.
 - Do not force a landscape single-image CPP into the 3-screen panoramic workflow. Treat single-image landscape CPP as its own output class with its own safe zones, QA checks, and export sizes.
@@ -123,10 +124,11 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Do not change the phone size, angle, or placement between iterations unless the user asks.
 - Do not change card height just to fit a new subject.
 - Preserve the first-card image area's product grid when the real UI/reference card uses a grid. Missing horizontal/vertical grid lines are a reject condition, especially for JuJuBit first-card proof.
+- Preserve the real first-card geometry: the visible first card should keep the same height/proportion as the source UI and show its lower rounded edge plus a small hint of the next card below when the reference screenshot does. Do not stretch the first card to fill the entire phone screen.
 - Keep the first-card hero large, dominant, and conversion-focused relative to the card. Do not let it collapse into a small thumbnail.
 - The first-card hero must remain a full-body product image: head, torso, legs, weapon/prop when relevant, and base should all be visible. Do not crop it into a close-up portrait, head-and-shoulders image, or torso-only image.
-- Aim for the full-body first-card hero to occupy roughly 85-95% of the card image area's height. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
-- The first-card hero must read as a 3D miniature, not a flat sticker: preserve contact shadows, base shadow, depth lighting, and subtle foreground overlap. For character-led CPPs, target roughly 90-98% of the card image height while keeping the full silhouette and base visible.
+- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
+- The first-card hero must read as a 3D miniature, not a flat sticker: preserve contact shadows, base shadow, depth lighting, and subtle foreground overlap. The subject may slightly exceed the top edge of the card image area only; it must never exceed the left or right edges of the card image area.
 - The first-card hero should have controlled app-card depth only at the top edge of the first-card image area: a head, horn, crown, hair, or weapon tip may slightly break above the card image boundary. The model must never extend outside the phone screen/body or cover the app header, chips, product text, `Customize`, or `Buy Now`.
 - Preserve readable first-card product text below the image area: concise product title plus one short descriptor line. Do not leave the first card image-only unless the real UI reference is image-only.
 - Preserve the bottom CTA row when it exists in the source card layout. `Customize` and `Buy Now` must remain visible and legible.
@@ -182,13 +184,16 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Reject if header chip/icon styling drifts far from the real JuJuBit reference screenshot: wrong chip colors, oversized/noisy icons, missing category rhythm, or off-brand icon choices.
 - Reject if tab-row icons are blurry, noisy, or illegible when they add no proof value.
 - Reject if the first-card grid background loses its horizontal/vertical grid lines when the real/reference card uses them.
+- Reject if a physical miniature includes unsupported floating magic/effects/props, detached orbiting objects, transparent body parts, transparent armor, clear glass/ice limbs, or other details that cannot plausibly be 3D printed and painted.
 - Reject if unchanged UI regions drift between iterations after the user requested a locked edit.
 - Reject if the phone size, angle, or placement changes after being locked.
 - Reject if the card height changes relative to the source app screenshot.
+- Reject if the first card is stretched so large that its lower rounded edge or next-card hint disappears when the real UI reference shows it.
 - Reject if the first-card model is too small relative to the card.
 - Reject if the first-card model lacks 3D depth/contact shadow and reads like a flat cutout.
 - Reject if the first-card model is fully trapped inside the image area with no controlled top-edge depth overflow when the intended card proof needs dimensionality.
 - Reject if first-card model overflow escapes the phone screen/body or covers header chips, product text, `Customize`, or `Buy Now`.
+- Reject if first-card model overflow crosses the left or right card boundaries. Only slight top-edge overflow is allowed.
 - Reject if the first-card model is cropped into a close-up, head-and-shoulders view, torso-only view, or otherwise fails to show the complete character/product silhouette.
 - Reject if readable product title/descriptor text is missing from the first card when the real app card includes text.
 - Reject if `Customize` / `Buy Now` disappear when they exist in the real app screenshot.
@@ -321,6 +326,8 @@ Required fields:
 - `promo_text`
 - `promo_text_chars`
 - `ocr_text_gate`
+- `physical_printability_gate`
+- `card_geometry_gate`
 - `reject_reasons`
 
 Validate equivalent JSON data with `scripts.validate.validate_landscape_status` when possible. The top-level upload PNG must not be updated unless the status file says both `visual_pass` and `export_pass`.

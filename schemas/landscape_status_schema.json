@@ -43,6 +43,29 @@
       },
       "additionalProperties": false
     },
+    "physical_printability_gate": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
+        "no_floating_parts": {"type": "boolean"},
+        "no_transparent_product_parts": {"type": "boolean"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "card_geometry_gate": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
+        "card_height_matches_reference": {"type": "boolean"},
+        "lower_edge_or_next_card_visible": {"type": "boolean"},
+        "hero_large_enough": {"type": "boolean"},
+        "top_overflow_only": {"type": "boolean"},
+        "left_right_contained": {"type": "boolean"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
     "reject_reasons": {
       "type": "array",
       "items": {"type": "string"}
@@ -56,7 +79,7 @@
           "visual_status": {"const": "visual_pass"},
           "export_status": {"const": "export_pass"}
         },
-        "required": ["final_size", "ocr_text_gate"]
+        "required": ["final_size", "ocr_text_gate", "physical_printability_gate", "card_geometry_gate"]
       }
     },
     {
@@ -65,7 +88,7 @@
     },
     {
       "if": {"properties": {"visual_status": {"const": "visual_pass"}}},
-      "then": {"required": ["ocr_text_gate"]}
+      "then": {"required": ["ocr_text_gate", "physical_printability_gate", "card_geometry_gate"]}
     }
   ],
   "additionalProperties": true

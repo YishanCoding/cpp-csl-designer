@@ -31,6 +31,15 @@ Do not use it for:
 - The ad asset is the visual source of truth.
 - Preserve the miniature style, tabletop mood, lighting, and campaign promise from the ad.
 - Extend the ad into a store screenshot, do not replace it with a new concept.
+- For JuJuBit physical-miniature CPPs, the product must look physically manufacturable as a 3D printed/painted collectible. Do not turn fantasy effects into detached floating objects or transparent materials that cannot be printed.
+
+### 3D-print physicality
+
+- The featured miniature must be a solid, printable object on a base.
+- Magic, snow, ice, flame, aura, crystals, wings, weapons, capes, and accessories must either be part of the solid sculpt or visibly attached to the character/base by a plausible support.
+- Do not show detached floating snowflakes, orbiting crystals, floating spell symbols, levitating weapons, or suspended magic shards as if they are part of the product.
+- Do not show transparent or glass-like body parts, transparent armor, clear ice limbs, clear floating effects, or see-through props as part of the miniature. Use opaque painted resin/plastic with blue-white highlights instead.
+- Environmental ice crystals in the background are allowed only as scene props/background, not as disconnected pieces of the printed miniature.
 
 ### Horizontal composition
 
@@ -67,12 +76,13 @@ Do not use it for:
 
 - The first card can be updated with a new hero and card text.
 - Card height must remain fixed.
+- Preserve the real JuJuBit card geometry: the first card should keep the same height/proportion as the source UI. In the landscape phone proof, show the first card's lower rounded edge and a small hint of the next card below when the reference screenshot does. Do not enlarge the first card until it fills the whole phone screen.
 - The first-card hero must remain large, dominant, and conversion-focused relative to the card. Do not shrink the model until it reads like a weak thumbnail.
 - The first-card hero must remain a full-body product image: head, torso, legs, weapon/prop when relevant, and base should all be visible. Do not crop it into a close-up portrait, head-and-shoulders image, or torso-only image.
-- Aim for the full-body first-card hero to occupy roughly 85-95% of the card image area's height. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
+- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
 - The first-card hero must read as a 3D miniature standing on or slightly in front of its base, with contact shadows, depth lighting, and subtle foreground overlap. Reject flat cutout-looking card subjects, tiny in-card subjects, and subjects that sit visually behind the card rather than projecting forward.
-- For character-focused CPPs, the first-card hero should normally occupy about 90-98% of the available card image height while still showing the full silhouette and base. If it reads smaller than the outer-scene hero's proof value, reject it.
-- The hero should create a subtle 3D overflow effect only at the top edge of the first-card image area: head, horns, crown, hair, or weapon tip may slightly break above the card image boundary when it improves depth. The model must never extend outside the phone screen, outside the phone body, or over the app header/chips. Reject any overflow that escapes the phone or crosses into non-card UI.
+- For character-focused CPPs, the first-card hero should normally occupy about 92-98% of the available card image height while still showing the full silhouette and base. If it reads smaller than the outer-scene hero's proof value, reject it.
+- The hero should create a subtle 3D overflow effect only at the top edge of the first-card image area: head, horns, crown, hair, or weapon tip may slightly break above the card image boundary when it improves depth. The model must never extend outside the phone screen, outside the phone body, outside the left/right card boundaries, or over the app header/chips. Reject any overflow that escapes the phone or crosses into non-card UI.
 - Overflow should be subtle, controlled, and must not hide app controls, product text, `Customize`, or `Buy Now`.
 - The first card must keep product text below the image area. Include a concise product title and one short descriptor line that stay readable at screenshot scale. Do not leave the first card as image-only unless the real UI reference is image-only.
 - Preserve the bottom CTA row when it exists in the real app screenshot. `Customize` and `Buy Now` must remain visible and legible.
@@ -181,12 +191,15 @@ Rules:
 - Header chip/icon styling that drifts far from the real JuJuBit reference screenshot: wrong chip colors, oversized icons, noisy symbols, missing category rhythm, or off-brand icon choices
 - Soft or unreadable tab-row icons when they are not essential to the proof
 - Missing product-card grid lines in the phone first-card image area when the reference UI uses grid lines
+- Physical miniature includes unsupported floating magic/effects/props, detached orbiting objects, transparent body parts, transparent armor, glass-like limbs, clear floating effects, or other details that cannot plausibly be 3D printed and painted
 - Changed phone angle/scale after user locked it
 - Changed card height
+- First card is stretched so large that its lower rounded edge or next-card hint disappears when the real UI reference shows it
 - First-card model rendered too small relative to the card
 - First-card model lacks 3D depth, contact shadows, or slight foreground presence and reads like a flat sticker/cutout
 - First-card hero is fully trapped inside the image area with no controlled top-edge depth overflow when the composition calls for app-proof dimensionality
 - First-card hero overflows outside the phone screen/body or covers header chips, product text, `Customize`, or `Buy Now`
+- First-card hero overflows across the left or right card boundaries; only slight top-edge overflow is allowed
 - First-card model cropped into a close-up, head-and-shoulders view, torso-only view, or otherwise missing the complete character/product silhouette
 - Missing readable product title/descriptor text in the first card when the real app card includes text
 - Missing `Customize` / `Buy Now` buttons when they exist in the source card layout
@@ -210,10 +223,13 @@ For a locked-edit iteration, include language like:
 - keep the top-left avatar icon identical to the default app screenshot
 - keep header chip/icon labels clean and readable; match the real JuJuBit screenshot chip rhythm and icon families as closely as possible; if exact icons distort, simplify to clean same-color-family icons rather than warped symbols
 - preserve card heights and spacing
+- preserve the first card's lower rounded edge and keep a small hint of the next card below, matching the real JuJuBit screenshot; do not let the first card fill the whole phone screen
 - preserve the first-card grid background with clear horizontal and vertical grid lines behind the product miniature
 - preserve readable first-card product text below the image area: concise title plus one short descriptor line
 - preserve the bottom CTA row of the first card, including `Customize` and `Buy Now`
 - keep the first-card hero visually dominant inside the card; do not reduce it to a small thumbnail; make it a 3D miniature with contact shadow, base shadow, and subtle depth overlap; allow only a small controlled top-edge overflow of head/horns/crown/weapon above the card image boundary, never outside the phone or over the app header
+- keep the first-card hero at roughly 92-98% of the card image-area height; allow slight top overflow only, with strict left/right containment inside the card image area
+- make every product detail physically printable: no detached floating magic, no orbiting crystals/snowflakes, no transparent limbs/armor/effects, and no unsupported props
 - color-grade the phone screen to match the scene lighting while preserving UI readability
 - keep the featured outer-scene hero and the first-card in-phone hero as the same subject
 - for multi-character party scenes, use the phone first card to feature the primary hero or a tight representative crop rather than squeezing all outer-scene characters into the card
@@ -258,6 +274,19 @@ ocr_text_gate:
   status: manual_review
   expected_headline: "WHAT IF YOUR IDEA BECAME REAL?"
   notes: "Headline and card text checked before copying top-level PNG."
+physical_printability_gate:
+  status: pass
+  no_floating_parts: true
+  no_transparent_product_parts: true
+  notes: "All product elements are printable solid miniature details."
+card_geometry_gate:
+  status: pass
+  card_height_matches_reference: true
+  lower_edge_or_next_card_visible: true
+  hero_large_enough: true
+  top_overflow_only: true
+  left_right_contained: true
+  notes: "First card geometry and hero containment match JuJuBit reference."
 reject_reasons: []
 ```
 

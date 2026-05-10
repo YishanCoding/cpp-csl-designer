@@ -83,6 +83,21 @@ def test_valid_landscape_status_passes():
             "expected_headline": "WHAT IF YOUR IDEA BECAME REAL?",
             "notes": "Manual visual check recorded."
         },
+        "physical_printability_gate": {
+            "status": "pass",
+            "no_floating_parts": True,
+            "no_transparent_product_parts": True,
+            "notes": "Printable miniature check passed."
+        },
+        "card_geometry_gate": {
+            "status": "pass",
+            "card_height_matches_reference": True,
+            "lower_edge_or_next_card_visible": True,
+            "hero_large_enough": True,
+            "top_overflow_only": True,
+            "left_right_contained": True,
+            "notes": "First card geometry matches JuJuBit reference."
+        },
         "reject_reasons": []
     })
 
@@ -115,6 +130,8 @@ def test_landscape_status_blocks_top_level_without_visual_pass():
         "promo_text": "From idea to custom miniature.",
         "promo_text_chars": 30,
         "ocr_text_gate": {"required": True, "status": "manual_review"},
+        "physical_printability_gate": {"status": "pass"},
+        "card_geometry_gate": {"status": "pass"},
         "reject_reasons": []
     }
     with pytest.raises(ValidationError, match="visual_status"):
