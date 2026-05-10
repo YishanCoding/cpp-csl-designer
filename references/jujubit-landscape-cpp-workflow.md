@@ -81,14 +81,15 @@ Do not use it for:
 - Preserve the real JuJuBit card geometry: the first card should keep the same height/proportion as the source UI. In the landscape phone proof, show the first card's lower rounded edge and a small hint of the next card below when the reference screenshot does. Do not enlarge the first card until it fills the whole phone screen.
 - The first-card hero must remain large, dominant, and conversion-focused relative to the card. Do not shrink the model until it reads like a weak thumbnail.
 - The first-card hero must remain a full-body product image: head, torso, legs, weapon/prop when relevant, and base should all be visible. Do not crop it into a close-up portrait, head-and-shoulders image, or torso-only image.
-- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
+- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only parts already present in the outer-scene subject's original silhouette may slightly overflow above the card image boundary for depth.
 - The first-card hero must read as a 3D miniature standing on or slightly in front of its base, with contact shadows, depth lighting, and subtle foreground overlap. Reject flat cutout-looking card subjects, tiny in-card subjects, and subjects that sit visually behind the card rather than projecting forward.
 - For character-focused CPPs, the first-card hero should normally occupy about 92-98% of the available card image height while still showing the full silhouette and base. If it reads smaller than the outer-scene hero's proof value, reject it.
-- The hero should create a subtle 3D overflow effect only at the top edge of the first-card image area: head, horns, crown, hair, or weapon tip may slightly break above the card image boundary when it improves depth. The model must never extend outside the phone screen, outside the phone body, outside the left/right card boundaries, or over the app header/chips. Reject any overflow that escapes the phone or crosses into non-card UI.
+- The hero should create a subtle 3D overflow effect only at the top edge of the first-card image area, and only from existing silhouette elements already visible on the outer hero: existing hair, shoulder, helmet, or existing weapon tip. Do not add a new crown, horn, feather, tiara, plume, ice spike, halo, flame, sparkle, animal ear, headpiece, or extra ornament just to create overflow. The model must never extend outside the phone screen, outside the phone body, outside the left/right card boundaries, or over the app header/chips. Reject any overflow that escapes the phone or crosses into non-card UI.
 - Overflow should be subtle, controlled, and must not hide app controls, product text, `Customize`, or `Buy Now`.
 - The first card must keep product text below the image area. Include a concise product title and one short descriptor line that stay readable at screenshot scale. Do not leave the first card as image-only unless the real UI reference is image-only.
 - Preserve the bottom CTA row when it exists in the real app screenshot. `Customize` and `Buy Now` must remain visible and legible.
 - The featured outer-scene hero and the in-phone first-card hero must stay visually consistent in identity, silhouette, armor/clothing language, and product concept.
+- Top-edge overflow is subordinate to subject consistency. If the outer subject has no suitable existing silhouette element for overflow, keep the subject fully inside the card rather than inventing new head decorations or props.
 - In a party/group CPP, choose one primary representative character for the phone first card unless the user explicitly asks for a group card. The card subject should still clearly belong to the outer party concept, but readability and product-proof strength take priority over showing every party member.
 
 ### UI scene integration
@@ -203,6 +204,7 @@ Rules:
 - First-card hero is fully trapped inside the image area with no controlled top-edge depth overflow when the composition calls for app-proof dimensionality
 - First-card hero overflows outside the phone screen/body or covers header chips, product text, `Customize`, or `Buy Now`
 - First-card hero overflows across the left or right card boundaries; only slight top-edge overflow is allowed
+- Top-edge overflow is achieved by adding new head decorations, horns, crowns, feathers, plumes, ice spikes, halos, ears, hair ornaments, weapon pieces, or other silhouette changes that are not present on the outer-scene subject
 - First-card model cropped into a close-up, head-and-shoulders view, torso-only view, or otherwise missing the complete character/product silhouette
 - Missing readable product title/descriptor text in the first card when the real app card includes text
 - Missing `Customize` / `Buy Now` buttons when they exist in the source card layout
@@ -231,8 +233,9 @@ For a locked-edit iteration, include language like:
 - preserve the first-card grid background with clear horizontal and vertical grid lines behind the product miniature
 - preserve readable first-card product text below the image area: concise title plus one short descriptor line
 - preserve the bottom CTA row of the first card, including `Customize` and `Buy Now`
-- keep the first-card hero visually dominant inside the card; do not reduce it to a small thumbnail; make it a 3D miniature with contact shadow, base shadow, and subtle depth overlap; allow only a small controlled top-edge overflow of head/horns/crown/weapon above the card image boundary, never outside the phone or over the app header
+- keep the first-card hero visually dominant inside the card; do not reduce it to a small thumbnail; make it a 3D miniature with contact shadow, base shadow, and subtle depth overlap; allow only a small controlled top-edge overflow from an existing silhouette element already present on the outer hero, never outside the phone or over the app header
 - keep the first-card hero at roughly 92-98% of the card image-area height; allow slight top overflow only, with strict left/right containment inside the card image area
+- never invent new head decorations or props to create top overflow: no new crowns, horns, feathers, plumes, ice spikes, halos, ears, hair ornaments, or extra weapon parts unless they already exist on the outer-scene subject
 - make every product detail physically printable: no detached floating magic, no orbiting crystals/snowflakes, no transparent limbs/armor/effects, and no unsupported props
 - color-grade the phone screen to match the scene lighting while preserving UI readability
 - integrate the phone body and screen into the environment using matching black point, screen white point, card saturation, glass reflections, edge highlights, and contact shadow; in cold scenes, add subtle cool reflections without making the UI unreadable

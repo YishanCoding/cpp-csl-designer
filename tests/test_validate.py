@@ -103,6 +103,7 @@ def test_valid_landscape_status_passes():
             "outer_scene_primary_subject": "central black knight",
             "phone_card_subject": "central black knight",
             "matches_outer_subject": True,
+            "no_added_head_or_silhouette_decorations": True,
             "notes": "Same subject."
         },
         "phone_scene_integration_gate": {

@@ -73,6 +73,7 @@
         "outer_scene_primary_subject": {"type": "string"},
         "phone_card_subject": {"type": "string"},
         "matches_outer_subject": {"type": "boolean"},
+        "no_added_head_or_silhouette_decorations": {"type": "boolean"},
         "notes": {"type": "string"}
       },
       "additionalProperties": false

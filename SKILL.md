@@ -129,13 +129,14 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Preserve the real first-card geometry: the visible first card should keep the same height/proportion as the source UI and show its lower rounded edge plus a small hint of the next card below when the reference screenshot does. Do not stretch the first card to fill the entire phone screen.
 - Keep the first-card hero large, dominant, and conversion-focused relative to the card. Do not let it collapse into a small thumbnail.
 - The first-card hero must remain a full-body product image: head, torso, legs, weapon/prop when relevant, and base should all be visible. Do not crop it into a close-up portrait, head-and-shoulders image, or torso-only image.
-- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only small parts such as head, horns, weapon tips, cape, or hair may slightly overflow above the card image boundary for depth.
+- Aim for the full-body first-card hero to occupy roughly 92-98% of the card image area's height for character-led CPPs while keeping the full silhouette and base visible. Only parts already present in the outer-scene subject's original silhouette may slightly overflow above the card image boundary for depth.
 - The first-card hero must read as a 3D miniature, not a flat sticker: preserve contact shadows, base shadow, depth lighting, and subtle foreground overlap. The subject may slightly exceed the top edge of the card image area only; it must never exceed the left or right edges of the card image area.
-- The first-card hero should have controlled app-card depth only at the top edge of the first-card image area: a head, horn, crown, hair, or weapon tip may slightly break above the card image boundary. The model must never extend outside the phone screen/body or cover the app header, chips, product text, `Customize`, or `Buy Now`.
+- The first-card hero should have controlled app-card depth only at the top edge of the first-card image area. This top overflow must come from an existing silhouette element already visible on the outer hero, such as existing hair, shoulder, helmet, or existing weapon tip. Do not add a new crown, horn, feather, tiara, plume, ice spike, halo, flame, sparkle, animal ear, headpiece, or extra ornament just to create overflow. The model must never extend outside the phone screen/body or cover the app header, chips, product text, `Customize`, or `Buy Now`.
 - Preserve readable first-card product text below the image area: concise product title plus one short descriptor line. Do not leave the first card image-only unless the real UI reference is image-only.
 - Preserve the bottom CTA row when it exists in the source card layout. `Customize` and `Buy Now` must remain visible and legible.
 - A first-card hero may slightly break above the card image area only if the reference app screenshot already does that. Keep the overflow subtle.
 - Keep subject identity consistent across layers: the first-card hero inside the phone must depict the same miniature / character concept as the featured outer scene hero when both are present.
+- Top-edge overflow is subordinate to subject consistency. If the outer subject has no suitable existing silhouette element for overflow, keep the subject fully inside the card rather than inventing new head decorations or props.
 - In a party/group CPP, choose one primary representative character for the phone first card unless the user explicitly asks for a group card. The card subject should still clearly belong to the outer party concept, but readability and product-proof strength take priority over showing every party member.
 
 ### Copy rules
@@ -196,6 +197,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Reject if the first-card model is fully trapped inside the image area with no controlled top-edge depth overflow when the intended card proof needs dimensionality.
 - Reject if first-card model overflow escapes the phone screen/body or covers header chips, product text, `Customize`, or `Buy Now`.
 - Reject if first-card model overflow crosses the left or right card boundaries. Only slight top-edge overflow is allowed.
+- Reject if top-edge overflow is achieved by adding new head decorations, horns, crowns, feathers, plumes, ice spikes, halos, ears, hair ornaments, weapon pieces, or other silhouette changes that are not present on the outer-scene subject.
 - Reject if the first-card model is cropped into a close-up, head-and-shoulders view, torso-only view, or otherwise fails to show the complete character/product silhouette.
 - Reject if readable product title/descriptor text is missing from the first card when the real app card includes text.
 - Reject if `Customize` / `Buy Now` disappear when they exist in the real app screenshot.
