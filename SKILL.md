@@ -49,6 +49,10 @@ Default generation backend is `codex-direct`: the user asks Codex to generate th
 - Do not overwrite an existing run folder when the user asks for a new version. Create a new run with the next sequence number or explicit suffix.
 - Limit each visual direction to three generation attempts. After three rejected bases or edits for the same issue, write a blocker note in `qa/vNNN-review.md` and stop.
 - If a workflow requires real JuJuBit UI, load it from a project `assets/app-ui/manifest.yaml` or a user-provided screenshot path. If neither exists, stop at prompt/spec and ask for real UI assets.
+- For JuJuBit landscape CPP final candidates, write `qa/vNNN-status.yaml` and validate it against `schemas/landscape_status_schema.json` before copying any image to the top-level upload filename.
+- For JuJuBit landscape CPP, the top-level upload PNG may be copied only when `visual_status: visual_pass` and `export_status: export_pass` are both true. Dimension-only success is never enough.
+- If AI-baked headline/subtitle text is used, run an OCR/manual text gate and record it under `ocr_text_gate`. Any misspelled headline or missing card text is a visual failure even if the image looks strong.
+- Validate Promotional Text length with `scripts/check_promo_text.py` or an equivalent exact character count before writing copy docs or status files.
 - When the user explicitly says the working App Store Connect group is `iPhone 6.5" Display`, export landscape finals only at `2688x1242`. Do not mix `2778x1284` into that set.
 
 ## JuJuBit Design Gate
@@ -133,6 +137,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 ### Copy rules
 
 - If the user accepts AI-baked text, restrict the image to short, high-confidence English copy only.
+- AI-baked headline/subtitle text is allowed only with a recorded text gate. Preferred stable path for unattended batches is local headline/subtitle typography after the visual scene passes composition QA.
 - Do not reuse the same headline, subtitle, and promotional text across a CPP batch unless the user explicitly asks for a control group.
 - App Store Connect Promotional Text must be 170 characters or fewer. Count characters before writing copy docs or `宣传文本.md`; if user-supplied text is longer, write a shortened compliant version and record the edit.
 - Each screenshot should express the specific source material's click reason, character archetype, and audience intent.
@@ -299,6 +304,27 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
    - If this CPP is submitted alongside an app update, note that the app update review may reset CPP keyword association — confirm expected traffic routing after approval.
    - If working under Connor project rules, write the project-local `.connor-output/T{NNN}-result.md`.
 
+### Landscape status file
+
+For every JuJuBit landscape CPP candidate, write `qa/vNNN-status.yaml`.
+
+Required fields:
+
+- `schema_version: 1`
+- `version: vNNN`
+- `generation_backend`
+- `ui_source_path`
+- `visual_status`: `visual_pass`, `visual_blocked`, `prompt_ready`, or `draft`
+- `export_status`: `export_pass`, `export_blocked`, or `not_exported`
+- `top_level_copied`
+- `final_size`
+- `promo_text`
+- `promo_text_chars`
+- `ocr_text_gate`
+- `reject_reasons`
+
+Validate equivalent JSON data with `scripts.validate.validate_landscape_status` when possible. The top-level upload PNG must not be updated unless the status file says both `visual_pass` and `export_pass`.
+
 ## References
 
 - Detailed JuJuBit workflow: `references/jujubit-cpp-csl-workflow.md`
@@ -306,6 +332,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Codex direct GPT Image workflow: `references/codex-direct-generation.md`
 - Real app UI manifest: `references/asset-manifest.md`
 - Local postprocess and previews: `references/postprocess.md`
+- Landscape status schema: `schemas/landscape_status_schema.json`
 - Google Play CSL workflow: `references/googleplay-csl-workflow.md`
 - Run doc templates: `references/run-doc-templates.md`
 - App Store design spec: `references/design-spec-appstore.md`

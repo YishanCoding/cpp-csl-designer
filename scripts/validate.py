@@ -35,3 +35,11 @@ def validate_plan_json(plan: dict, platform: str) -> None:
     except jsonschema.ValidationError as e:
         field = e.path[-1] if e.path else "unknown"
         raise ValidationError(f"plan.json invalid at '{field}': {e.message}") from e
+
+def validate_landscape_status(status: dict) -> None:
+    schema = _load_schema("landscape_status_schema.json")
+    try:
+        jsonschema.validate(status, schema)
+    except jsonschema.ValidationError as e:
+        field = e.path[-1] if e.path else "unknown"
+        raise ValidationError(f"landscape status invalid at '{field}': {e.message}") from e

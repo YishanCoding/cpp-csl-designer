@@ -55,6 +55,16 @@ bash /Users/yishan/.agents/skills/cpp-csl-designer/scripts/cpp_landscape_postpro
 
 The script normalizes by resizing to fill `2688x1242` and center-cropping. Use it only after the horizontal CPP has already passed visual QA, real-UI proof checks, and App Store preflight. It must not be used to convert a weak poster into a valid CPP.
 
+The landscape script records input size, pixel count, aspect-ratio delta, export scale factor, and warnings for low-resolution or heavy-upscale inputs in `qa/vNNN-landscape-export.md`.
+
+These warnings do not replace visual QA. `export_pass` only means the final file is `2688x1242`; the image is upload-ready only after `qa/vNNN-status.yaml` records `visual_status: visual_pass`.
+
+Promotional Text can be checked with:
+
+```bash
+python scripts/check_promo_text.py --text "Your Promotional Text"
+```
+
 ## Typography Layer
 
 Final store copy should be local typography, not GPT Image text.

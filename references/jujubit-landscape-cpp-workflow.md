@@ -44,6 +44,7 @@ Do not use it for:
 ### Real JuJuBit UI fidelity
 
 - The phone UI must match the supplied real JuJuBit screenshot.
+- Every final or candidate run must record the exact UI source in `qa/vNNN-status.yaml` as `ui_source_path`. If no real app UI screenshot or manifest entry is available, the candidate can be `prompt_ready` or `draft`, but not `visual_pass`.
 - Only the user-requested card may change.
 - Everything else should remain aligned with the app:
   - top-left avatar logo
@@ -98,7 +99,10 @@ Do not use it for:
 
 - The user explicitly accepted AI-baked text for the horizontal hero image.
 - Keep text short and high confidence only.
+- AI-baked text still needs a text gate. Before copying a final to the top-level upload PNG, record an OCR or manual text check in `qa/vNNN-status.yaml` under `ocr_text_gate`, including the expected headline. If a headline word is misspelled, the version is `visual_blocked`.
+- For unattended batches, prefer local headline/subtitle typography once the visual scene passes QA; this is more stable than asking the image model to render long exact text.
 - App Store Connect Promotional Text must be 170 characters or fewer. Count characters before writing `copy/cpp-copy.yaml`, `宣传文本.md`, or submission notes. If the supplied text is longer than 170 characters, rewrite it shorter and record the edited version.
+- Use `scripts/check_promo_text.py --text "<promotional text>"` or an equivalent exact count before writing status files.
 - Do not reuse the same headline, subtitle, and promotional text across a CPP batch unless the user explicitly asks for a control group.
 - Each screenshot should express the specific source material's click reason, character archetype, and audience intent.
 - Use the template copy as a pattern, not as a default for every asset. Direction-specific examples include `FORGE YOUR KNIGHT`, `CREATE YOUR VILLAIN`, `DESIGN YOUR HEROINE`, `YOUR OC AS A MINIATURE`, `FORGE YOUR DARK HERO`, and `GIFT A CUSTOM HERO`.
@@ -162,6 +166,7 @@ Rules:
 6. Reject pasted-looking phone compositions and logo drift.
 7. Export the accepted result to `2688x1242`.
 8. Validate actual pixel dimensions before upload.
+9. Write `qa/vNNN-status.yaml`; copy to the top-level upload filename only if `visual_status: visual_pass` and `export_status: export_pass`.
 
 ## 6. Hard reject conditions
 
@@ -224,6 +229,7 @@ For multi-image CPP batches, do not let workers self-certify only from dimension
 - Each worker may create run docs, prompt, and candidate images, but final status must distinguish `visual_pass`, `visual_blocked`, and `export_pass`.
 - `export_pass` only means `2688x1242`; it is not upload readiness.
 - A candidate is upload-ready only when `visual_pass` and `export_pass` are both true.
+- Each worker must write `qa/vNNN-status.yaml` using the landscape status schema. Free-form `DONE` is not enough for unattended batches.
 - If three attempts still rely on local compositing or leave any pasted/mismatched artifacts, stop and mark `BLOCKED` instead of producing another draft.
 - Keep blocked drafts in `generated/` for history, but do not copy them as the top-level upload PNG unless explicitly labelled `BLOCKED` in `qa/vNNN-review.md` and `宣传文本.md`.
 - For JuJuBit landscape CPP final assets, workers must not create the final visual by local drawing, collage, alpha masks, template patching, or screenshot rebuilding. Local scripts may prepare docs, prompts, QA notes, copy, and deterministic resize/export only.
@@ -232,11 +238,44 @@ For multi-image CPP batches, do not let workers self-certify only from dimension
 - If a worker or local script cannot call the approved image-generation path, its output status must be `prompt_ready` or `blocked`, never `visual_pass`.
 - Main-thread or human visual review is preferred. If the user explicitly requests unattended generation, the main thread must apply the strict hard reject checklist itself before saving the top-level PNG; doubtful candidates remain in `generated/` and are not copied to the upload filename.
 
-## 9. Final deliverable
+## 9. Required status schema
+
+Every candidate must produce `qa/vNNN-status.yaml` with at least:
+
+```yaml
+schema_version: 1
+version: v007
+generation_backend: codex-direct
+ui_source_path: assets/app-ui/ios/default-home.png
+visual_status: visual_pass
+export_status: export_pass
+top_level_copied: true
+final_size: 2688x1242
+promo_text: "From a single idea to a full party of custom miniatures."
+promo_text_chars: 58
+ocr_text_gate:
+  required: true
+  status: manual_review
+  expected_headline: "WHAT IF YOUR IDEA BECAME REAL?"
+  notes: "Headline and card text checked before copying top-level PNG."
+reject_reasons: []
+```
+
+Allowed statuses:
+
+- `visual_pass`: visual composition, phone UI, text gate, source fidelity, and review proof all pass.
+- `visual_blocked`: exported or not, but not upload-ready.
+- `prompt_ready`: docs/prompt are ready but no approved generated visual exists.
+- `draft`: useful iteration, not upload-ready.
+
+Validate equivalent JSON with `schemas/landscape_status_schema.json` or `scripts.validate.validate_landscape_status`.
+
+## 10. Final deliverable
 
 Minimum final package:
 
 - source ad reference path
 - real app screenshot source path
 - accepted landscape final at `2688x1242`
+- `qa/vNNN-status.yaml`
 - QA note listing any locked regions and any known compromises

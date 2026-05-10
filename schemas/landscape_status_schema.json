@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "version",
+    "generation_backend",
+    "ui_source_path",
+    "visual_status",
+    "export_status",
+    "top_level_copied",
+    "promo_text",
+    "promo_text_chars",
+    "reject_reasons"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "version": {"type": "string", "pattern": "^v[0-9]{3,}$"},
+    "generation_backend": {
+      "type": "string",
+      "enum": ["codex-direct", "image-to-image-redraw", "prompt-only", "blocked"]
+    },
+    "ui_source_path": {"type": "string", "minLength": 1},
+    "visual_status": {
+      "type": "string",
+      "enum": ["visual_pass", "visual_blocked", "prompt_ready", "draft"]
+    },
+    "export_status": {
+      "type": "string",
+      "enum": ["export_pass", "export_blocked", "not_exported"]
+    },
+    "top_level_copied": {"type": "boolean"},
+    "final_size": {"type": "string", "pattern": "^[0-9]+x[0-9]+$"},
+    "promo_text": {"type": "string", "maxLength": 170},
+    "promo_text_chars": {"type": "integer", "minimum": 0, "maximum": 170},
+    "ocr_text_gate": {
+      "type": "object",
+      "properties": {
+        "required": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
+        "expected_headline": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "reject_reasons": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"top_level_copied": {"const": true}}},
+      "then": {
+        "properties": {
+          "visual_status": {"const": "visual_pass"},
+          "export_status": {"const": "export_pass"}
+        },
+        "required": ["final_size", "ocr_text_gate"]
+      }
+    },
+    {
+      "if": {"properties": {"export_status": {"const": "export_pass"}}},
+      "then": {"required": ["final_size"]}
+    },
+    {
+      "if": {"properties": {"visual_status": {"const": "visual_pass"}}},
+      "then": {"required": ["ocr_text_gate"]}
+    }
+  ],
+  "additionalProperties": true
+}

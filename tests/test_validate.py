@@ -1,5 +1,10 @@
 import pytest
-from scripts.validate import validate_design_md, validate_plan_json, ValidationError
+from scripts.validate import (
+    ValidationError,
+    validate_design_md,
+    validate_landscape_status,
+    validate_plan_json,
+)
 
 VALID_DESIGN = {
     "app_name": "JuJuBit", "platform": "appstore",
@@ -59,3 +64,58 @@ def test_csl_short_description_too_long_raises():
     bad = {**VALID_CSL_PLAN, "copy": {**VALID_CSL_PLAN["copy"], "short_description": "x" * 81}}
     with pytest.raises(ValidationError, match="short_description"):
         validate_plan_json(bad, "googleplay")
+
+def test_valid_landscape_status_passes():
+    validate_landscape_status({
+        "schema_version": 1,
+        "version": "v007",
+        "generation_backend": "codex-direct",
+        "ui_source_path": "assets/app-ui/ios/default-home.png",
+        "visual_status": "visual_pass",
+        "export_status": "export_pass",
+        "top_level_copied": True,
+        "final_size": "2688x1242",
+        "promo_text": "From idea to custom miniature.",
+        "promo_text_chars": 30,
+        "ocr_text_gate": {
+            "required": True,
+            "status": "manual_review",
+            "expected_headline": "WHAT IF YOUR IDEA BECAME REAL?",
+            "notes": "Manual visual check recorded."
+        },
+        "reject_reasons": []
+    })
+
+def test_landscape_status_blocks_long_promo_text():
+    bad = {
+        "schema_version": 1,
+        "version": "v007",
+        "generation_backend": "codex-direct",
+        "ui_source_path": "assets/app-ui/ios/default-home.png",
+        "visual_status": "draft",
+        "export_status": "not_exported",
+        "top_level_copied": False,
+        "promo_text": "x" * 171,
+        "promo_text_chars": 171,
+        "reject_reasons": []
+    }
+    with pytest.raises(ValidationError, match="promo_text"):
+        validate_landscape_status(bad)
+
+def test_landscape_status_blocks_top_level_without_visual_pass():
+    bad = {
+        "schema_version": 1,
+        "version": "v007",
+        "generation_backend": "codex-direct",
+        "ui_source_path": "assets/app-ui/ios/default-home.png",
+        "visual_status": "draft",
+        "export_status": "export_pass",
+        "top_level_copied": True,
+        "final_size": "2688x1242",
+        "promo_text": "From idea to custom miniature.",
+        "promo_text_chars": 30,
+        "ocr_text_gate": {"required": True, "status": "manual_review"},
+        "reject_reasons": []
+    }
+    with pytest.raises(ValidationError, match="visual_status"):
+        validate_landscape_status(bad)
