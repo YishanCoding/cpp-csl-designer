@@ -73,6 +73,8 @@ Do not use it for:
 - For multi-subject outer scenes such as an adventuring party, the phone first card does not need to show every outside subject. It should feature the most conversion-important hero miniature or a tight primary-group crop, usually one dominant character, while the outer scene can show the full group. Do not force the whole party into the phone card if it makes the proof cramped or weak.
 - The selected phone-card subject must be visibly present in the outer scene and match that exact outer-scene character's silhouette, pose language, arm/hand posture, left/right hand roles, visible hand anatomy, hand count, weapon/prop grip, armor/clothing, base style, and color palette.
 - Before generation, define the primary subject's hand/prop contract in the prompt, for example: `right hand holds staff downward, left hand relaxed open at side, both hands visible, no extra fingers, no alternate grip`. The phone first-card subject must reuse that contract instead of inventing a simplified or alternate pose.
+- For every landscape CPP that shows the same product outside and inside the phone, write a `Subject Reproduction Contract` before generation. It must identify the primary subject and lock: head/helmet/hair silhouette, torso armor/clothing, left arm role, right arm role, exact weapon/prop type, exact weapon/prop contact point, hand gesture, base shape/details, and dominant colors. The prompt must say that the phone first-card is a scaled in-app product proof of this same contract, not a second character design.
+- Avoid relying on vague phrases like `same subject`, `same character`, or `matching miniature` alone. They are insufficient because image models may redraw a similar variant. Use explicit local constraints such as `right hand grips the middle of the staff shaft, not the staff head`, `shield remains on left forearm`, `sword remains in right hand with blade angled down-left`, or `bow remains in left hand with right hand near string`.
 - If the outer scene has multiple similar characters, explicitly identify the primary representative before generation. The phone card must show that same representative, not a similar alternate variant or newly invented figure.
 
 ### Card behavior
@@ -212,6 +214,8 @@ Rules:
 - Different featured subjects outside vs inside the phone when both are meant to represent the same promoted item
 - Phone first-card subject changes the outer-scene subject's hand/arm pose, adds/removes a hand, changes left/right hand roles, changes which hand holds the weapon/prop, changes grip direction, hides a hand to avoid rendering it, alters visible hand anatomy, or invents a different hand gesture
 - Phone card simplifies, mutates, or reinterprets the selected subject's hands, fingers, gauntlets, sleeves, staff contact points, sword contact points, bow grip, shield grip, or open-hand gesture. The card figure may be scaled or slightly perspective-adjusted, but it cannot be a redesigned pose
+- Phone first-card weapon/prop contact point differs from the outer hero: gripping a staff head instead of the shaft, touching blade/edge/spike instead of handle, moving a shield from forearm to hand, changing bow hand/string hand, changing scythe grip point, or moving a weapon to the opposite side
+- Subject consistency was judged only from whole-image similarity. Before marking `visual_pass`, inspect or crop the outer hero and phone card at review size and compare: head silhouette, shoulders/torso, left hand, right hand, weapon/prop contact point, base, and dominant colors. Any local mismatch in a conversion-critical part is `visual_blocked`
 - For group/party scenes, phone first-card subject is not clearly one of the actual outer-scene characters or changes that character's identity, costume, weapon, hand pose, base, or color palette
 - For group/party CPPs, reject phone first cards that cram too many characters into the card and weaken readability; prefer one primary hero or tight representative group crop.
 - Poorly integrated phone screen that looks pasted
@@ -245,6 +249,8 @@ For a locked-edit iteration, include language like:
 - keep the featured outer-scene hero and the first-card in-phone hero as the same subject
 - for single-subject scenes, the in-phone first-card figure must be the same character as the center hero; match the outer hero's hand/arm posture, left/right hand roles, visible hand anatomy, number of hands, weapon grip/contact points, costume, weapon, base, and palette. For multi-subject scenes, name the selected outer-scene representative and keep the phone card matched to that exact figure
 - state a hand/prop contract before generation, then reuse it in both the outer hero and phone card: which hand holds the weapon, which hand is open or relaxed, where the prop touches the hand, and which sleeves/gauntlets are visible
+- state the exact weapon/prop contact point and forbidden alternatives, e.g. `right hand grips the middle of the staff shaft, not the staff head or spikes`; `right hand grips sword handle only, never the blade`; `left forearm carries shield, shield is not moved to the right hand`
+- treat the phone first-card subject as a scaled product proof of the same miniature contract, not a redesigned second rendering
 - for multi-character party scenes, use the phone first card to feature the primary hero or a tight representative crop rather than squeezing all outer-scene characters into the card
 - preserve the small orange accent bar above the left headline
 - if the hero overlaps headline text, allow selected foreground elements to pass in front of the text for controlled 3D depth
@@ -304,12 +310,15 @@ subject_consistency_gate:
   status: pass
   outer_scene_primary_subject: "central black armored knight"
   phone_card_subject: "central black armored knight"
+  subject_reproduction_contract: "same helmet silhouette, right hand grips sword handle, left forearm carries shield, same armor, same round base"
   matches_outer_subject: true
   hand_pose_matches_outer_subject: true
   left_right_hand_roles_match: true
   visible_hand_anatomy_matches: true
   weapon_grip_matches_outer_subject: true
+  weapon_contact_point_matches: true
   no_hidden_or_simplified_hands: true
+  local_crop_review_done: true
   notes: "Phone card depicts the same representative visible in the outer scene."
 phone_scene_integration_gate:
   status: pass

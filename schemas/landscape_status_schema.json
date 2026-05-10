@@ -72,13 +72,16 @@
         "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
         "outer_scene_primary_subject": {"type": "string"},
         "phone_card_subject": {"type": "string"},
+        "subject_reproduction_contract": {"type": "string"},
         "matches_outer_subject": {"type": "boolean"},
         "no_added_head_or_silhouette_decorations": {"type": "boolean"},
         "hand_pose_matches_outer_subject": {"type": "boolean"},
         "left_right_hand_roles_match": {"type": "boolean"},
         "visible_hand_anatomy_matches": {"type": "boolean"},
         "weapon_grip_matches_outer_subject": {"type": "boolean"},
+        "weapon_contact_point_matches": {"type": "boolean"},
         "no_hidden_or_simplified_hands": {"type": "boolean"},
+        "local_crop_review_done": {"type": "boolean"},
         "notes": {"type": "string"}
       },
       "additionalProperties": false
