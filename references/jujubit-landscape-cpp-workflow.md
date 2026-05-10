@@ -71,6 +71,8 @@ Do not use it for:
 - If the tab-row icons render soft, noisy, or unreadable at screenshot scale, remove them and keep clean tab text only.
 - If the composition shows a featured miniature outside the phone and also inside the first card, those two subjects must be the same character / same figurine concept.
 - For multi-subject outer scenes such as an adventuring party, the phone first card does not need to show every outside subject. It should feature the most conversion-important hero miniature or a tight primary-group crop, usually one dominant character, while the outer scene can show the full group. Do not force the whole party into the phone card if it makes the proof cramped or weak.
+- The selected phone-card subject must be visibly present in the outer scene and match that exact outer-scene character's silhouette, pose language, armor/clothing, weapon/prop, base style, and color palette.
+- If the outer scene has multiple similar characters, explicitly identify the primary representative before generation. The phone card must show that same representative, not a similar alternate variant or newly invented figure.
 
 ### Card behavior
 
@@ -95,6 +97,7 @@ Do not use it for:
 - Match warmth, contrast, shadow logic, and reflections to the physical environment.
 - The phone screen should read as part of the same shot.
 - The phone screen color grade must harmonize with the surrounding scene. Preserve JuJuBit UI readability, but adapt screen brightness, white point, saturation, and reflections so it does not look like a cold pasted screenshot in a warm/dark tabletop environment. Reject screens that are much brighter, flatter, cooler, or more saturated than the environment.
+- The phone body and screen must feel physically present in the same environment: screen white point, green card saturation, black levels, glass reflections, side-edge highlights, and cast/contact shadows should reflect the surrounding scene color. In a blue ice cave, the phone glass should pick up cool blue reflections; in a warm candle scene, it should pick up warm highlights. Keep UI readable, but do not leave it looking like a clean ungraded screenshot pasted onto the photo.
 - Do not build a landscape CPP by local collage, rectangular pasted source crops, black masks, hard alpha cutouts, or covering old ad text with dark blocks. If the available tool cannot produce a native one-shot or coherent image-to-image redraw, stop at prompt/spec and mark the image generation step blocked.
 - Do not use the approved sample image as a bitmap base to patch over unless a clean layered file is available. Using the sample as a flattened base commonly leaves old character, old phone card, old CTA, or old text residue and must be rejected.
 - Reject any output with visible old ad copy, App Store badges, tutorial captions, prompt text, previous-version text shadows, old character remnants, or mismatched card contents.
@@ -204,9 +207,10 @@ Rules:
 - Missing readable product title/descriptor text in the first card when the real app card includes text
 - Missing `Customize` / `Buy Now` buttons when they exist in the source card layout
 - Different featured subjects outside vs inside the phone when both are meant to represent the same promoted item
+- For group/party scenes, phone first-card subject is not clearly one of the actual outer-scene characters or changes that character's identity, costume, weapon, base, or color palette
 - For group/party CPPs, reject phone first cards that cram too many characters into the card and weaken readability; prefer one primary hero or tight representative group crop.
 - Poorly integrated phone screen that looks pasted
-- Phone screen color/brightness/white point does not match the surrounding tabletop lighting
+- Phone screen color/brightness/white point/saturation/reflections do not match the surrounding tabletop lighting, or the phone screen looks like a clean flat screenshot pasted over the scene
 - No truthful app proof
 - Long risky marketing copy
 - Text over critical faces or UI
@@ -231,7 +235,9 @@ For a locked-edit iteration, include language like:
 - keep the first-card hero at roughly 92-98% of the card image-area height; allow slight top overflow only, with strict left/right containment inside the card image area
 - make every product detail physically printable: no detached floating magic, no orbiting crystals/snowflakes, no transparent limbs/armor/effects, and no unsupported props
 - color-grade the phone screen to match the scene lighting while preserving UI readability
+- integrate the phone body and screen into the environment using matching black point, screen white point, card saturation, glass reflections, edge highlights, and contact shadow; in cold scenes, add subtle cool reflections without making the UI unreadable
 - keep the featured outer-scene hero and the first-card in-phone hero as the same subject
+- for single-subject scenes, the in-phone first-card figure must be the same character as the center hero; for multi-subject scenes, name the selected outer-scene representative and keep the phone card matched to that exact figure's costume, weapon, base, and palette
 - for multi-character party scenes, use the phone first card to feature the primary hero or a tight representative crop rather than squeezing all outer-scene characters into the card
 - preserve the small orange accent bar above the left headline
 - if the hero overlaps headline text, allow selected foreground elements to pass in front of the text for controlled 3D depth
@@ -287,6 +293,18 @@ card_geometry_gate:
   top_overflow_only: true
   left_right_contained: true
   notes: "First card geometry and hero containment match JuJuBit reference."
+subject_consistency_gate:
+  status: pass
+  outer_scene_primary_subject: "central black armored knight"
+  phone_card_subject: "central black armored knight"
+  matches_outer_subject: true
+  notes: "Phone card depicts the same representative visible in the outer scene."
+phone_scene_integration_gate:
+  status: pass
+  screen_color_matches_environment: true
+  phone_lighting_matches_environment: true
+  reflections_present: true
+  notes: "Phone screen and body are color-graded into the tabletop lighting."
 reject_reasons: []
 ```
 

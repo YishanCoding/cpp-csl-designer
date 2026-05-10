@@ -111,6 +111,8 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - If the user asks to change only one card, modify only that card's contents.
 - If the horizontal hero scene shows one featured miniature outside the phone, that featured miniature must match the first-card subject shown inside the phone UI. Do not let the outer tabletop hero and the in-phone first card drift to different characters or model concepts.
 - For multi-subject outer scenes such as an adventuring party, the phone first card should usually feature the most conversion-important hero miniature or a tight primary-group crop, not every outside subject. The outer scene can show the full group; the phone card should stay readable and product-focused.
+- The selected phone-card subject must be visibly present in the outer scene and match that exact outer-scene character's silhouette, pose language, armor/clothing, weapon/prop, base style, and color palette.
+- If the outer scene has multiple similar characters, explicitly identify the primary representative before generation. The phone first card must show that same representative, not a similar alternate variant.
 
 ### JuJuBit real-UI lock rules
 
@@ -177,7 +179,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Reject if the result depends on local collage artifacts: pasted rectangular crops, black cover blocks, hard masks, mismatched lighting, source borders, old ad text, App Store badges, old sample character remnants, old phone-card remnants, or previous-version text shadows.
 - Reject if the final candidate was produced only by local drawing/compositing/template patching rather than native image generation or image-to-image redraw.
 - Reject if the phone UI looks composited or pasted rather than scene-integrated.
-- Reject if phone screen color, brightness, white point, saturation, or reflections do not match the surrounding tabletop scene.
+- Reject if phone screen color, brightness, white point, saturation, shadow, or reflections do not match the surrounding tabletop scene. A clean bright app screenshot that looks pasted over a dark/cool/warm scene is not acceptable.
 - Reject if the logo in the phone UI differs from the supplied real app screenshot.
 - Reject if the top-left avatar icon drifts from the default JuJuBit app screenshot.
 - Reject if phone header chip/icon text is warped, melted, misspelled, duplicated, or unreadable.
@@ -199,6 +201,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
 - Reject if `Customize` / `Buy Now` disappear when they exist in the real app screenshot.
 - Reject if the hero is clipped awkwardly or fully trapped inside the card when the intended app pattern is slight overflow.
 - Reject if the featured outer-scene miniature and the first-card in-phone miniature are different subjects, different archetypes, or visibly inconsistent variants.
+- For group/party scenes, reject if the phone first-card subject is not clearly one of the actual outer-scene characters or if it changes that character's identity, costume, weapon, base, or color palette.
 - For group/party CPPs, reject phone first cards that cram too many characters into the card and weaken readability; prefer one primary hero or tight representative group crop.
 - Reject if the screenshot is a pure marketing poster with no truthful app proof.
 - Reject if text overlaps character faces, phone UI, or the product hero.
@@ -328,6 +331,8 @@ Required fields:
 - `ocr_text_gate`
 - `physical_printability_gate`
 - `card_geometry_gate`
+- `subject_consistency_gate`
+- `phone_scene_integration_gate`
 - `reject_reasons`
 
 Validate equivalent JSON data with `scripts.validate.validate_landscape_status` when possible. The top-level upload PNG must not be updated unless the status file says both `visual_pass` and `export_pass`.

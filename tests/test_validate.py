@@ -98,6 +98,20 @@ def test_valid_landscape_status_passes():
             "left_right_contained": True,
             "notes": "First card geometry matches JuJuBit reference."
         },
+        "subject_consistency_gate": {
+            "status": "pass",
+            "outer_scene_primary_subject": "central black knight",
+            "phone_card_subject": "central black knight",
+            "matches_outer_subject": True,
+            "notes": "Same subject."
+        },
+        "phone_scene_integration_gate": {
+            "status": "pass",
+            "screen_color_matches_environment": True,
+            "phone_lighting_matches_environment": True,
+            "reflections_present": True,
+            "notes": "Phone integrated into scene."
+        },
         "reject_reasons": []
     })
 
@@ -132,6 +146,8 @@ def test_landscape_status_blocks_top_level_without_visual_pass():
         "ocr_text_gate": {"required": True, "status": "manual_review"},
         "physical_printability_gate": {"status": "pass"},
         "card_geometry_gate": {"status": "pass"},
+        "subject_consistency_gate": {"status": "pass"},
+        "phone_scene_integration_gate": {"status": "pass"},
         "reject_reasons": []
     }
     with pytest.raises(ValidationError, match="visual_status"):

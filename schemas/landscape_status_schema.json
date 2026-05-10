@@ -66,6 +66,28 @@
       },
       "additionalProperties": false
     },
+    "subject_consistency_gate": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
+        "outer_scene_primary_subject": {"type": "string"},
+        "phone_card_subject": {"type": "string"},
+        "matches_outer_subject": {"type": "boolean"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "phone_scene_integration_gate": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "fail", "manual_review", "not_run"]},
+        "screen_color_matches_environment": {"type": "boolean"},
+        "phone_lighting_matches_environment": {"type": "boolean"},
+        "reflections_present": {"type": "boolean"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
     "reject_reasons": {
       "type": "array",
       "items": {"type": "string"}
@@ -79,7 +101,7 @@
           "visual_status": {"const": "visual_pass"},
           "export_status": {"const": "export_pass"}
         },
-        "required": ["final_size", "ocr_text_gate", "physical_printability_gate", "card_geometry_gate"]
+        "required": ["final_size", "ocr_text_gate", "physical_printability_gate", "card_geometry_gate", "subject_consistency_gate", "phone_scene_integration_gate"]
       }
     },
     {
@@ -88,7 +110,7 @@
     },
     {
       "if": {"properties": {"visual_status": {"const": "visual_pass"}}},
-      "then": {"required": ["ocr_text_gate", "physical_printability_gate", "card_geometry_gate"]}
+      "then": {"required": ["ocr_text_gate", "physical_printability_gate", "card_geometry_gate", "subject_consistency_gate", "phone_scene_integration_gate"]}
     }
   ],
   "additionalProperties": true
