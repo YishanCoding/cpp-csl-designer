@@ -60,7 +60,8 @@ Default generation backend is `codex-direct`: the user asks Codex to generate th
 
 Before generating or accepting a visual version, check the project design source if available:
 
-`/Users/yishan/Library/Mobile Documents/com~apple~CloudDocs/works/Trippo/jujubit/项目方案/JuJuBit-项目灵魂文件/design.md`
+`<project-root>/design.md`
+<!-- project-root is the JuJuBit project soul file directory; configure this path for your local setup -->
 
 Default JuJuBit constraints:
 
@@ -305,6 +306,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
    - Create a spacing preview that places the cropped images side by side with visible gaps to simulate App Store display.
    - Check dimensions with `identify` or equivalent.
    - For Android CSL, follow `references/googleplay-csl-workflow.md`: Feature Graphic final `1024x500`, phone screenshots final `1080x1920`, and Google Play preview artifacts.
+     <!-- Note: Google Play CSL 完整工作流由独立的 `gp-csl-designer` skill 处理。本 skill 的 CSL 支持仅限于从已完成的 iOS CPP 派生（Route 2 CPP-derived）。 -->
 
 9. **QA gate**
    - Text uses Bebas Neue / Outfit or a documented approved fallback.
@@ -319,7 +321,7 @@ Use this branch when the user asks for one horizontal CPP screenshot generated f
    - Report changed files and final asset paths.
    - If the run is not ready for submission, state exact blockers.
    - If this CPP is submitted alongside an app update, note that the app update review may reset CPP keyword association — confirm expected traffic routing after approval.
-   - If working under Connor project rules, write the project-local `.connor-output/T{NNN}-result.md`.
+   - If your team uses a shared agent output convention, write the result to the agreed output path.
 
 ### Landscape status file
 
@@ -362,10 +364,11 @@ Validate equivalent JSON data with `scripts.validate.validate_landscape_status` 
 
 ## Legacy Scripts
 
-Existing scripts can still validate older `design.md` / `plan.json` flows and build prompts:
+Existing scripts can still validate older `design.md` / `plan.json` flows and build prompts.
+Run from the skill root (`<skill-root>` is the directory where this skill is installed):
 
 ```bash
-cd /Users/yishan/.agents/skills/cpp-csl-designer
+# cd <skill-root>
 .venv/bin/python -m scripts.build_prompts \
   --design-md "<path>/design.md" \
   --plan-json "<path>/plan.json" \
