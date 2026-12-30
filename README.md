@@ -1,3 +1,5 @@
+<img src=".github/icon.png" alt="项目图标" width="96">
+
 # cpp-csl-designer
 
 Skill for App Store CPP and Google Play CSL production.
